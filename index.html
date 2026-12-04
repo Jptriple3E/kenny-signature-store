@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="description" content="Kenny Signature. Discover distinctive menswear, explore our collection and order with nationwide delivery across Nigeria.">
+<title>Kenny Signature | Wear Your Presence</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+--bg:#f8f7f2;
+--white:#fff;
+--green:#174b3c;
+--green2:#286b52;
+--orange:#d9784e;
+--ink:#17251f;
+--muted:#69756e;
+--line:#e8e6dd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font-family:Arial,Helvetica,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1200px,92%);margin:auto}
+
+.announcement{
+background:var(--green);color:white;text-align:center;
+padding:11px;font-size:11px;letter-spacing:2px;
+}
+
+header{
+position:sticky;top:0;z-index:50;
+background:#f8f7f2f5;border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px);
+}
+.header-inner{
+min-height:78px;display:flex;align-items:center;
+justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:43px;height:43px;border:1px solid var(--green);
+border-radius:50%;display:grid;place-items:center;
+font:italic 20px Georgia;color:var(--green);
+}
+.brand-name{font:20px Georgia;letter-spacing:2px}
+.brand-name small{
+display:block;font:9px Arial;letter-spacing:4px;
+color:#927e5d;margin-top:5px;
+}
+nav{display:flex;gap:23px;font-size:11px}
+nav a:hover{color:var(--orange)}
+.header-actions{display:flex;gap:9px}
+.circle{
+width:42px;height:42px;border:1px solid var(--line);
+border-radius:50%;background:transparent;color:var(--green);
+position:relative;
+}
+.count{
+position:absolute;right:-4px;top:-4px;
+background:var(--orange);color:white;border-radius:50%;
+padding:4px 7px;font-size:10px;
+}
+#menu{display:none}
+
+.btn{
+display:inline-block;background:var(--green);color:white;
+padding:15px 22px;border:0;
+font-size:11px;font-weight:bold;letter-spacing:1px;
+text-transform:uppercase;
+}
+.btn:hover{background:var(--green2)}
+.btn-outline{
+background:transparent;color:var(--green);
+border:1px solid var(--green);
+}
+
+.hero{
+display:grid;grid-template-columns:1fr 1fr;
+gap:55px;align-items:center;padding:65px 0 80px;
+}
+.eyebrow{
+color:var(--orange);font-size:11px;
+letter-spacing:3px;text-transform:uppercase;font-weight:bold;
+}
+.hero h1{
+font:clamp(52px,7vw,90px)/.98 Georgia,serif;
+font-weight:normal;letter-spacing:-3px;
+margin:22px 0;
+}
+.hero h1 i{color:var(--green2)}
+.hero-copy p{
+font:17px/1.9 Georgia;color:var(--muted);
+max-width:480px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.trust{
+display:flex;gap:18px;flex-wrap:wrap;
+font-size:11px;color:var(--muted);
+}
+.trust span:before{content:"✦ ";color:var(--orange)}
+.hero-image{
+height:570px;position:relative;
+background:#e9e6dc;
+border-radius:48% 48% 3px 3px;
+overflow:hidden;
+}
+.hero-image img{
+width:100%;height:100%;object-fit:cover;
+object-position:center 25%;
+}
+.hero-image img:not([src]),
+.hero-image img[src=""]{display:none}
+.hero-caption{
+position:absolute;bottom:22px;left:0;
+background:white;padding:22px 27px;
+width:75%;
+}
+.hero-caption strong{
+font:27px Georgia;font-weight:normal;
+}
+.hero-caption small{
+display:block;color:var(--muted);
+margin-top:8px;letter-spacing:2px;font-size:10px;
+}
+
+.marquee{
+background:#e9ece4;padding:20px 0;
+}
+.marquee-inner{
+display:flex;justify-content:space-between;
+gap:15px;flex-wrap:wrap;font-size:10px;
+letter-spacing:2px;color:#53635a;
+}
+
+section{scroll-margin-top:95px}
+.section{padding:85px 0}
+.section-heading{
+display:flex;justify-content:space-between;
+align-items:end;gap:25px;margin-bottom:30px;
+}
+.section-heading h2{
+font:clamp(38px,5vw,60px) Georgia;
+font-weight:normal;margin:12px 0;
+}
+.section-heading p{
+max-width:420px;color:var(--muted);
+font-size:13px;line-height:1.8;
+}
+.tools{
+display:flex;justify-content:space-between;
+gap:15px;flex-wrap:wrap;margin-bottom:25px;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+border:1px solid var(--line);background:white;
+padding:10px 15px;border-radius:30px;
+font-size:10px;color:var(--green);
+}
+.filter.active{background:var(--green);color:white}
+.search{
+padding:12px;border:1px solid var(--line);
+background:white;min-width:230px;
+}
+.search input{border:0;outline:0;width:100%}
+
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.product{
+background:white;border:1px solid var(--line);
+min-width:0;
+}
+.product-image{
+height:390px;background:#e9e6dc;
+overflow:hidden;position:relative;
+}
+.product-image img{
+width:100%;height:100%;object-fit:cover;
+transition:.4s;
+}
+.product:hover img{transform:scale(1.04)}
+.product-info{padding:18px}
+.product-info h3{
+font:24px Georgia;font-weight:normal;margin:0 0 10px;
+}
+.product-info p{
+font-size:12px;color:var(--muted);
+line-height:1.7;min-height:40px;
+}
+.product-bottom{
+border-top:1px solid var(--line);
+padding-top:15px;display:flex;
+justify-content:space-between;align-items:center;
+gap:10px;
+}
+.product-bottom span{font-size:10px;color:var(--green);font-weight:bold}
+.product-bottom button{
+border:0;background:transparent;color:var(--orange);
+font-size:10px;font-weight:bold;
+}
+.tag{
+position:absolute;top:12px;left:12px;
+background:white;padding:8px;
+font-size:9px;letter-spacing:1px;
+}
+.empty{text-align:center;padding:35px;background:white}
+
+.editorial{
+display:grid;grid-template-columns:1fr 1fr;
+gap:50px;align-items:center;
+background:#e9ece4;padding:45px;
+}
+.editorial img{
+width:100%;height:430px;object-fit:cover;
+}
+.editorial h2{
+font:clamp(38px,5vw,62px) Georgia;
+font-weight:normal;
+}
+.editorial p{
+font:15px/1.9 Georgia;color:var(--muted);
+}
+
+.benefits{
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.benefit{
+background:white;border:1px solid var(--line);padding:27px;
+}
+.benefit h3{font:23px Georgia;font-weight:normal}
+.benefit p{font-size:12px;line-height:1.9;color:var(--muted)}
+
+.story{
+background:var(--green);color:white;padding:75px 0;
+}
+.story-inner{
+display:grid;grid-template-columns:1fr 1fr;gap:50px;
+}
+.story h2{font:55px Georgia;font-weight:normal}
+.story p{font:16px/1.9 Georgia;color:#dce5df}
+
+.faq{max-width:850px;margin:auto}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{font:21px Georgia;cursor:pointer}
+.faq p{font-size:13px;line-height:1.8;color:var(--muted)}
+
+.contact{
+background:#e9ece4;padding:45px;
+display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.contact h2{font:45px Georgia;font-weight:normal}
+.contact p{color:var(--muted);line-height:1.8}
+
+footer{background:#122c23;color:white;padding:55px 0}
+.footer-grid{
+display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;
+}
+footer a{display:block;margin:12px 0;color:#dce5df;font-size:12px}
+footer p{color:#dce5df;font-size:12px;line-height:1.8}
+.footer-bottom{
+border-top:1px solid #466154;margin-top:35px;padding-top:20px;
+font-size:11px;color:#cbd8d0;
+}
+
+/* Dialogs and shopping cart */
+.overlay{
+display:none;position:fixed;inset:0;z-index:100;
+background:#0009;overflow:auto;padding:20px;
+}
+.overlay.open{display:grid;place-items:center}
+.modal{
+background:white;width:min(700px,100%);
+padding:25px;max-height:90vh;overflow:auto;
+}
+.modal h2{font:32px Georgia;font-weight:normal}
+.modal-head{display:flex;justify-content:space-between}
+.close{border:0;background:transparent;font-size:27px}
+.detail-layout{
+display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.detail-layout img{width:100%;height:350px;object-fit:cover}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.sizes button{
+padding:10px;border:1px solid var(--line);background:white;
+}
+.sizes button.selected{background:var(--green);color:white}
+.cart{
+position:fixed;right:-450px;top:0;bottom:0;
+width:min(420px,100%);background:white;z-index:120;
+padding:22px;transition:.3s;
+display:flex;flex-direction:column;
+}
+.cart.open{right:0}
+.cart-items{overflow:auto;flex:1}
+.cart-item{
+display:flex;gap:12px;padding:15px 0;
+border-bottom:1px solid var(--line);
+}
+.cart-item img{width:75px;height:90px;object-fit:cover}
+.cart-item h4{margin:0 0 8px;font:17px Georgia}
+.qty{display:flex;gap:12px;align-items:center;margin-top:10px}
+.qty button{border:1px solid var(--line);background:white}
+.cart-foot{padding-top:15px}
+.cart-foot p{font-size:11px;line-height:1.7;color:var(--muted)}
+
+.field-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:bold}
+.field input,.field textarea,.field select{
+padding:13px;border:1px solid var(--line);width:100%;
+background:white;
+}
+.form-note{font-size:11px;line-height:1.8;color:var(--muted)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.chat-launch{
+position:fixed;right:22px;bottom:22px;z-index:80;
+width:65px;height:65px;border:0;border-radius:50%;
+background:var(--orange);color:white;font-size:28px;
+box-shadow:0 8px 30px #0002;
+}
+.chat-panel{
+display:none;position:fixed;right:20px;bottom:100px;
+width:min(360px,calc(100% - 30px));height:470px;
+background:white;z-index:90;box-shadow:0 10px 50px #0003;
+flex-direction:column;
+}
+.chat-panel.open{display:flex}
+.chat-head{
+background:var(--green);color:white;padding:16px;
+display:flex;justify-content:space-between;
+}
+.chat-head small{display:block;margin-top:5px;color:#dce5df}
+.chat-close{background:none;border:0;color:white;font-size:22px}
+.chat-messages{padding:15px;overflow:auto;flex:1}
+.bubble{
+padding:12px;background:#eef0e9;
+margin-bottom:12px;border-radius:10px;
+font-size:12px;line-height:1.7;
+}
+.bubble.user{background:#dcebe1;margin-left:35px}
+.quick{
+display:flex;gap:5px;flex-wrap:wrap;padding:8px;
+}
+.quick button{
+border:1px solid var(--line);background:white;
+padding:7px;font-size:10px;
+}
+.chat-input{display:flex;padding:10px;gap:7px}
+.chat-input input{flex:1;min-width:0;padding:12px;border:1px solid var(--line)}
+.chat-input button{background:var(--green);color:white;border:0;padding:10px}
+
+@media(max-width:800px){
+nav{display:none;position:absolute;top:78px;left:0;right:0;
+background:var(--bg);padding:20px;flex-direction:column}
+nav.show{display:flex}
+#menu{display:inline-block}
+.hero{grid-template-columns:1fr;padding:40px 0}
+.hero h1{font-size:62px}
+.hero-image{height:440px;margin:0 10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-image{height:280px}
+.editorial,.story-inner,.contact{grid-template-columns:1fr}
+.benefits{grid-template-columns:1fr}
+.section{padding:60px 0}
+.section-heading{display:block}
+.section-heading p{margin-top:15px}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){
+.brand-name{font-size:15px}
+.brand-name small{font-size:8px;letter-spacing:2px}
+.hero h1{font-size:53px}
+.grid{grid-template-columns:1fr 1fr}
+.product-image{height:230px}
+.product-info{padding:11px}
+.product-info h3{font-size:18px}
+.product-info p{font-size:10px}
+.product-bottom{align-items:flex-start;flex-direction:column}
+.detail-layout{grid-template-columns:1fr}
+.detail-layout img{height:280px}
+.field-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.editorial{padding:20px}
+.editorial img{height:300px}
+.contact{padding:25px}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">
+KENNY SIGNATURE · DISTINCTIVE STYLE · DELIVERY ACROSS NIGERIA
+</div>
+
+<header>
+<div class="container header-inner">
+<a class="brand" href="#home">
+<span class="logo">KS</span>
+<span class="brand-name">KENNY SIGNATURE
+<small>WEAR YOUR PRESENCE</small></span>
+</a>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#story">Our Story</a>
+<a href="#delivery">Delivery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="header-actions">
+<a class="circle" href="https://wa.me/2349134787846" aria-label="WhatsApp">↗</a>
+<button class="circle" id="openCart" aria-label="Shopping bag">
+♧ <span class="count" id="count">0</span>
+</button>
+<button class="circle" id="menu">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow">THE KENNY SIGNATURE EDIT</div>
+<h1>Style is how<br>you <i>arrive.</i></h1>
+<p>
+Discover expressive menswear, considered details and looks
+that make an impression. Find your next signature fit and
+let us help you get it delivered.
+</p>
+<div class="hero-buttons">
+<a class="btn" href="#shop">Explore collection ↗</a>
+<a class="btn btn-outline" href="https://wa.me/2349134787846">Speak to the store</a>
+</div>
+<div class="trust">
+<span>Nationwide delivery</span>
+<span>Personal assistance</span>
+<span>Manual payment</span>
+</div>
+</div>
+
+<div class="hero-image">
+<img src="assets/look-classic-formal.jpg"
+alt="Kenny Signature formal fashion"
+onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#e5e0d3,#b9c8bb)'">
+<div class="hero-caption">
+<strong>Make it yours.</strong>
+<small>Find a look that feels like you</small>
+</div>
+</div>
+</section>
+
+<div class="marquee">
+<div class="container marquee-inner">
+<strong>KENNY SIGNATURE</strong>
+<span>Considered style</span>
+<span>Confident expression</span>
+<span>Distinctive details</span>
+<strong>DELIVERY ACROSS NIGERIA</strong>
+</div>
+</div>
+
+<section class="section container" id="shop">
+<div class="section-heading">
+<div>
+<div class="eyebrow">DISCOVER YOUR NEXT LOOK</div>
+<h2>The collection.</h2>
+</div>
+<p>
+Explore our visual collection. Choose a look, select your size
+and send an order enquiry. The store confirms prices and
+availability personally.
+</p>
+</div>
+
+<div class="tools">
+<div class="filters" id="filters">
+<button class="filter active" data-filter="all">All looks</button>
+<button class="filter" data-filter="formal">Formal</button>
+<button class="filter" data-filter="casual">Casual</button>
+<button class="filter" data-filter="statement">Statement</button>
+<button class="filter" data-filter="gallery">Gallery</button>
+</div>
+<input class="search" id="search" placeholder="Search collection...">
+</div>
+<div class="grid" id="products"></div>
+</section>
+
+<section class="container">
+<div class="editorial">
+<img src="assets/look-duo.jpg" alt="Kenny Signature fashion collection"
+loading="lazy">
+<div>
+<div class="eyebrow">THE DETAILS MAKE THE DIFFERENCE</div>
+<h2>Not just what you wear. How you wear it.</h2>
+<p>
+From clean formal combinations to expressive statement
+pieces, find the fit that speaks before you do.
+</p>
+<a href="#shop" class="btn">Find your look ↗</a>
+</div>
+</div>
+</section>
+
+<section class="section container" id="delivery">
+<div class="section-heading">
+<div>
+<div class="eyebrow">SHOP WITH CONFIDENCE</div>
+<h2>Made simple.</h2>
+</div>
+<p>
+We keep the process personal. Confirm your order, delivery
+cost and payment details directly with the store.
+</p>
+</div>
+<div class="benefits">
+<div class="benefit">
+<div class="eyebrow">01</div>
+<h3>Choose your look</h3>
+<p>Browse the collection, choose your style and size and add it to your bag.</p>
+</div>
+<div class="benefit">
+<div class="eyebrow">02</div>
+<h3>Confirm on WhatsApp</h3>
+<p>Send your contact details and order. The owner confirms availability and payment details.</p>
+</div>
+<div class="benefit">
+<div class="eyebrow">03</div>
+<h3>Nationwide delivery</h3>
+<p>Delivery enquiries are welcome from every state in Nigeria. Charges are confirmed before payment.</p>
+</div>
+</div>
+</section>
+
+<section class="story" id="story">
+<div class="container story-inner">
+<div>
+<div class="eyebrow">THE KENNY SIGNATURE STORY</div>
+<h2>Wear your presence.</h2>
+<p>
+Kenny Signature celebrates personal style, confidence and
+the details that make an outfit memorable.
+</p>
+</div>
+<p>
+Your style should feel like you — distinctive, confident
+and never ordinary. Explore our collection and let us help
+you find your next favourite look.
+</p>
+</div>
+</section>
+
+<section class="section container">
+<div class="section-heading">
+<div>
+<div class="eyebrow">CUSTOMER QUESTIONS</div>
+<h2>Need to know?</h2>
+</div>
+</div>
+<div class="faq">
+<details>
+<summary>How do I place an order?</summary>
+<p>Select a product, choose your size, add it to your bag and complete the order enquiry. WhatsApp will open with your details.</p>
+</details>
+<details>
+<summary>Do you deliver outside Delta State?</summary>
+<p>Yes. Kenny Signature accepts delivery enquiries from across Nigeria. Delivery charges and timelines are confirmed by the store.</p>
+</details>
+<details>
+<summary>How do I make payment?</summary>
+<p>Payment is arranged manually between the customer and the owner after confirming the order and delivery cost.</p>
+</details>
+<details>
+<summary>How do I know my size?</summary>
+<p>Choose your usual size or select Help me choose when ordering. You can also contact the store for assistance.</p>
+</details>
+<details>
+<summary>Can I speak to the owner?</summary>
+<p>Yes. Contact Kenny Signature directly through WhatsApp.</p>
+</details>
+</div>
+</section>
+
+<section class="container section" id="contact">
+<div class="contact">
+<div>
+<div class="eyebrow">LET'S CONNECT</div>
+<h2>Find your signature style.</h2>
+<p>Have a question about an outfit, size or delivery? Our store is ready to assist.</p>
+<a class="btn" href="https://wa.me/2349134787846">Chat on WhatsApp ↗</a>
+</div>
+<div>
+<p><strong>Email</strong><br>
+<a href="mailto:oluwagbemigakehinde503@gmail.com">oluwagbemigakehinde503@gmail.com</a></p>
+<p><strong>TikTok</strong><br>
+<a href="https://tiktok.com/@kennysignature27">@kennysignature27</a></p>
+<p><strong>Store catalogue</strong><br>
+<a href="https://wa.me/c/2349134787846">View WhatsApp catalogue</a></p>
+<p><strong>Location</strong><br>
+<a href="https://share.google/dJl4dYgAC7CdmSfNU">Find us on Google</a></p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="brand-name">KENNY SIGNATURE</div>
+<p>Wear your presence. Distinctive fashion and personal service, delivered across Nigeria.</p>
+</div>
+<div>
+<strong>Explore</strong>
+<a href="#home">Home</a>
+<a href="#shop">Collection</a>
+<a href="#story">Our story</a>
+</div>
+<div>
+<strong>Contact</strong>
+<a href="https://wa.me/2349134787846">WhatsApp</a>
+<a href="mailto:oluwagbemigakehinde503@gmail.com">Email</a>
+<a href="https://tiktok.com/@kennysignature27">TikTok</a>
+</div>
+</div>
+<div class="footer-bottom">© <span id="year"></span> Kenny Signature. All rights reserved.</div>
+</div>
+</footer>
+
+<!-- PRODUCT DETAILS -->
+<div class="overlay" id="productModal">
+<div class="modal">
+<div class="modal-head">
+<h2 id="detailName">Product details</h2>
+<button class="close" data-close="productModal">×</button>
+</div>
+<div class="detail-layout">
+<img id="detailImage" src="" alt="Selected product">
+<div>
+<p id="detailDescription"></p>
+<p><strong>Price and availability confirmed by the store.</strong></p>
+<p>Select your size:</p>
+<div class="sizes" id="sizes"></div>
+<button class="btn" id="add">Add to bag</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SHOPPING BAG -->
+<div class="cart" id="cart">
+<div class="modal-head">
+<h2>Your shopping bag</h2>
+<button class="close" id="closeCart">×</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-foot">
+<p>Prices, stock and delivery fees will be confirmed by the owner before payment.</p>
+<button class="btn" id="checkout" style="width:100%">Continue to checkout</button>
+</div>
+</div>
+
+<!-- CUSTOMER CHECKOUT -->
+<div class="overlay" id="checkoutModal">
+<div class="modal">
+<div class="modal-head">
+<h2>Delivery details</h2>
+<button class="close" data-close="checkoutModal">×</button>
+</div>
+<form id="orderForm">
+<div class="field-grid">
+<div class="field">
+<label>Full name *</label>
+<input name="name" required autocomplete="name">
+</div>
+<div class="field">
+<label>Phone / WhatsApp *</label>
+<input name="phone" type="tel" required autocomplete="tel">
+</div>
+<div class="field">
+<label>Email</label>
+<input name="email" type="email">
+</div>
+<div class="field">
+<label>State *</label>
+<input name="state" required placeholder="e.g. Delta">
+</div>
+<div class="field">
+<label>City / Town *</label>
+<input name="city" required>
+</div>
+<div class="field">
+<label>Landmark</label>
+<input name="landmark">
+</div>
+<div class="field full">
+<label>Full delivery address *</label>
+<textarea name="address" rows="3" required></textarea>
+</div>
+<div class="field">
+<label>Delivery preference</label>
+<select name="delivery">
+<option>Standard delivery</option>
+<option>Pickup enquiry</option>
+</select>
+</div>
+<div class="field">
+<label>Additional notes</label>
+<input name="notes">
+</div>
+</div>
+<p class="form-note">
+Your order details will be prepared in WhatsApp for the store.
+The owner will confirm availability, total cost, delivery fees
+and manual payment instructions. Do not make payment until
+you have verified the details directly with the owner.
+</p>
+<div class="form-actions">
+<button class="btn" type="submit">Send order to WhatsApp ↗</button>
+<button class="btn btn-outline" type="button" data-close="checkoutModal">Back</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- SHOPPING ASSISTANT -->
+<button class="chat-launch" id="chatLaunch">✦</button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-head">
+<div><strong>Kenny Style Assistant</strong>
+<small>Here to help you find your look</small></div>
+<button class="chat-close" id="chatClose">×</button>
+</div>
+<div class="chat-messages" id="messages">
+<div class="bubble">Hello! Welcome to Kenny Signature. I can help with products, sizing, orders, delivery and payment. What would you like to know?</div>
+</div>
+<div class="quick">
+<button data-q="How do I order?">How to order</button>
+<button data-q="Do you deliver nationwide?">Delivery</button>
+<button data-q="Help me choose a size">Sizing</button>
+<button data-q="How do I pay?">Payment</button>
+<button data-q="Talk to the owner">Talk to owner</button>
+</div>
+<form class="chat-input" id="chatForm">
+<input id="chatInput" placeholder="Ask a question..." required>
+<button type="submit">Send</button>
+</form>
+</div>
+
+<script>
+"use strict";
+
+const WHATSAPP="2349134787846";
+
+const products=[
+{id:"ks01",name:"The Signature Duo",category:"statement",tag:"Featured look",description:"A coordinated, polished look for standout occasions.",image:"assets/look-duo.jpg"},
+{id:"ks02",name:"Blue Statement Set",category:"statement",tag:"Statement edit",description:"A bold patterned fit with a confident streetwear edge.",image:"assets/look-blue-statement.jpg"},
+{id:"ks03",name:"Everyday Signature",category:"casual",tag:"Everyday edit",description:"Relaxed styling with a clean, effortless finish.",image:"assets/look-everyday.jpg"},
+{id:"ks04",name:"Classic Formal Look",category:"formal",tag:"Formal edit",description:"A timeless shirt-and-trouser combination.",image:"assets/look-classic-formal.jpg"},
+{id:"ks05",name:"Signature Knit Look",category:"casual",tag:"Signature edit",description:"A distinctive knitwear look with tailored details.",image:"assets/look-signature-knit.jpg"},
+{id:"ks06",name:"Tailoring Details",category:"gallery",tag:"Gallery",description:"A closer look at the craft and details.",image:"assets/video-tailoring-details-1.jpg"},
+{id:"ks07",name:"Studio Details",category:"gallery",tag:"Gallery",description:"Materials and finishing details.",image:"assets/video-tailoring-details-2.jpg"},
+{id:"ks08",name:"Model Edit One",category:"gallery",tag:"Gallery",description:"A fresh look from the video collection.",image:"assets/video-model-edit-1.jpg"},
+{id:"ks09",name:"Studio Model Look",category:"gallery",tag:"Gallery",description:"A clean studio look.",image:"assets/video-model-edit-2.jpg"},
+{id:"ks10",name:"Vintage Inspired Fit",category:"statement",tag:"Statement",description:"A confident vintage-inspired outfit.",image:"assets/video-vintage-looks-1.jpg"},
+{id:"ks11",name:"Warm Tone Formal",category:"formal",tag:"Formal",description:"A warm-toned look with distinctive details.",image:"assets/video-vintage-looks-2.jpg"},
+{id:"ks12",name:"Patterned Statement",category:"statement",tag:"Statement",description:"A standout patterned look.",image:"assets/video-streetwear-edit-1.jpg"},
+{id:"ks13",name:"Modern Street Look",category:"casual",tag:"Casual",description:"An easy, confident streetwear combination.",image:"assets/video-streetwear-edit-2.jpg"},
+{id:"ks14",name:"White Studio Set",category:"formal",tag:"Formal",description:"A clean, minimal studio outfit.",image:"assets/video-studio-looks-1.jpg"},
+{id:"ks15",name:"Contemporary Set",category:"casual",tag:"Casual",description:"A coordinated contemporary look.",image:"assets/video-studio-looks-2.jpg"}
+];
+
+const sizes=["XS","S","M","L","XL","XXL","Help me choose"];
+let filter="all";
+let selected=null;
+let selectedSize="M";
+let cart=JSON.parse(localStorage.getItem("ks-cart")||"[]");
+
+const $=id=>document.getElementById(id);
+
+function save(){
+localStorage.setItem("ks-cart",JSON.stringify(cart));
+renderCart();
+}
+
+function renderProducts(){
+const query=$("search").value.toLowerCase();
+const list=products.filter(p=>
+(filter==="all"||p.category===filter)&&
+(p.name+" "+p.description).toLowerCase().includes(query)
+);
+$("products").innerHTML="";
+if(!list.length){
+$("products").innerHTML='<div class="empty">No matching looks found.</div>';
+return;
+}
+list.forEach(p=>{
+const card=document.createElement("article");
+card.className="product";
+card.innerHTML=`
+<div class="product-image">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<span class="tag">${p.tag}</span>
+</div>
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.description}</p>
+<div class="product-bottom">
+<span>PRICE ON ENQUIRY</span>
+<button type="button">VIEW LOOK ↗</button>
+</div>
+</div>`;
+card.querySelector("button").addEventListener("click",()=>openProduct(p.id));
+card.querySelector("img").onerror=function(){
+this.style.display="none";
+};
+$("products").appendChild(card);
+});
+}
+
+$("filters").addEventListener("click",e=>{
+const b=e.target.closest("[data-filter]");
+if(!b)return;
+filter=b.dataset.filter;
+document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+renderProducts();
+});
+
+$("search").addEventListener("input",renderProducts);
+
+function openProduct(id){
+selected=products.find(p=>p.id===id);
+if(!selected)return;
+selectedSize="M";
+$("detailName").textContent=selected.name;
+$("detailDescription").textContent=selected.description;
+$("detailImage").src=selected.image;
+$("detailImage").alt=selected.name;
+$("sizes").innerHTML="";
+sizes.forEach(size=>{
+const b=document.createElement("button");
+b.textContent=size;
+b.type="button";
+b.className=size===selectedSize?"selected":"";
+b.onclick=()=>{
+selectedSize=size;
+document.querySelectorAll("#sizes button").forEach(x=>x.classList.toggle("selected",x===b));
+};
+$("sizes").appendChild(b);
+});
+openModal("productModal");
+}
+
+function openModal(id){
+$(id).classList.add("open");
+document.body.style.overflow="hidden";
+}
+function closeModal(id){
+$(id).classList.remove("open");
+if(!document.querySelector(".overlay.open"))document.body.style.overflow="";
+}
+document.querySelectorAll("[data-close]").forEach(b=>{
+b.onclick=()=>closeModal(b.dataset.close);
+});
+
+$("add").onclick=()=>{
+if(!selected)return;
+const old=cart.find(x=>x.id===selected.id&&x.size===selectedSize);
+if(old)old.qty++;
+else cart.push({id:selected.id,size:selectedSize,qty:1});
+save();
+closeModal("productModal");
+};
+
+function renderCart(){
+$("count").textContent=cart.reduce((n,x)=>n+x.qty,0);
+$("cartItems").innerHTML="";
+if(!cart.length){
+$("cartItems").innerHTML="<p>Your shopping bag is empty.</p>";
+$("checkout").disabled=true;
+return;
+}
+$("checkout").disabled=false;
+cart.forEach(item=>{
+const p=products.find(x=>x.id===item.id);
+if(!p)return;
+const row=document.createElement("div");
+row.className="cart-item";
+row.innerHTML=`
+<img src="${p.image}" alt="">
+<div>
+<h4>${p.name}</h4>
+<small>Size: ${item.size}</small>
+<div class="qty">
+<button type="button" class="minus">−</button>
+<span>${item.qty}</span>
+<button type="button" class="plus">+</button>
+</div>
+<button type="button" class="remove">Remove</button>
+</div>`;
+row.querySelector(".minus").onclick=()=>{
+item.qty--;
+if(item.qty<=0)cart=cart.filter(x=>x!==item);
+save();
+};
+row.querySelector(".plus").onclick=()=>{item.qty++;save();};
+row.querySelector(".remove").onclick=()=>{
+cart=cart.filter(x=>x!==item);
+save();
+};
+$("cartItems").appendChild(row);
+});
+}
+
+function openCart(){
+$("cart").classList.add("open");
+}
+function closeCart(){
+$("cart").classList.remove("open");
+}
+$("openCart").onclick=openCart;
+$("closeCart").onclick=closeCart;
+
+$("checkout").onclick=()=>{
+if(!cart.length)return;
+closeCart();
+openModal("checkoutModal");
+};
+
+function orderLines(){
+return cart.map((item,i)=>{
+const p=products.find(x=>x.id===item.id);
+return `${i+1}. ${p.name} | Size: ${item.size} | Quantity: ${item.qty}`;
+}).join("\n");
+}
+
+$("orderForm").addEventListener("submit",e=>{
+e.preventDefault();
+if(!cart.length)return;
+
+const f=new FormData(e.target);
+const message=[
+"KENNY SIGNATURE — NEW ORDER ENQUIRY",
+"",
+"ORDER:",
+orderLines(),
+"",
+"CUSTOMER DETAILS:",
+`Name: ${f.get("name")}`,
+`Phone: ${f.get("phone")}`,
+`Email: ${f.get("email")||"Not provided"}`,
+`State: ${f.get("state")}`,
+`City: ${f.get("city")}`,
+`Landmark: ${f.get("landmark")||"Not provided"}`,
+`Address: ${f.get("address")}`,
+`Delivery: ${f.get("delivery")}`,
+`Notes: ${f.get("notes")||"None"}`,
+"",
+"Please confirm item availability, prices, delivery fees and payment instructions."
+].join("\n");
+
+const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+window.open(url,"_blank");
+
+closeModal("checkoutModal");
+cart=[];
+save();
+e.target.reset();
+});
+
+$("menu").onclick=()=>$("nav").classList.toggle("show");
+document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>$("nav").classList.remove("show"));
+$("year").textContent=new Date().getFullYear();
+
+/* SHOPPING ASSISTANT */
+function answer(q){
+q=q.toLowerCase();
+
+if(/order|buy|purchase|checkout/.test(q))
+return "To order, choose a look, select your size, add it to your bag and complete the delivery form. Your order enquiry will open in WhatsApp.";
+
+if(/deliver|shipping|state|location/.test(q))
+return "Kenny Signature accepts delivery enquiries from across Nigeria. Enter your state, city and address. The store confirms delivery charges before payment.";
+
+if(/size|fit|measurement/.test(q))
+return "Available size choices are XS, S, M, L, XL and XXL. Select Help me choose if you need personal assistance.";
+
+if(/pay|payment|bank|transfer|price|cost/.test(q))
+return "Prices are confirmed directly by the store. Payment is arranged manually after the owner confirms your order and delivery fee. Verify payment details before transferring.";
+
+if(/owner|human|whatsapp|contact|talk/.test(q))
+return "You can speak directly to the store owner through WhatsApp.";
+
+if(/return|refund|exchange/.test(q))
+return "Please contact the store before ordering to confirm the applicable exchange and return policy.";
+
+if(/hello|hi|hey/.test(q))
+return "Hello! Welcome to Kenny Signature. I can help with styles, sizing, orders, delivery and payment.";
+
+return "I don't want to give you incorrect information. Please contact the store owner on WhatsApp for personal assistance.";
+}
+
+function sendMessage(q){
+if(!q.trim())return;
+const user=document.createElement("div");
+user.className="bubble user";
+user.textContent=q;
+$("messages").appendChild(user);
+
+const reply=document.createElement("div");
+reply.className="bubble";
+reply.textContent=answer(q);
+$("messages").appendChild(reply);
+
+if(/owner|human|whatsapp|contact|talk/i.test(q)){
+const link=document.createElement("a");
+link.href=`https://wa.me/${WHATSAPP}`;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Speak to Kenny Signature ↗";
+link.style.display="block";
+link.style.padding="10px";
+$("messages").appendChild(link);
+}
+$("messages").scrollTop=$("messages").scrollHeight;
+}
+
+$("chatLaunch").onclick=()=>$("chatPanel").classList.toggle("open");
+$("chatClose").onclick=()=>$("chatPanel").classList.remove("open");
+$("chatForm").onsubmit=e=>{
+e.preventDefault();
+sendMessage($("chatInput").value);
+$("chatInput").value="";
+};
+document.querySelector(".quick").onclick=e=>{
+const b=e.target.closest("[data-q]");
+if(b)sendMessage(b.dataset.q);
+};
+
+/* PWA SERVICE WORKER */
+if("serviceWorker" in navigator && location.protocol==="https:"){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(console.error);
+});
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
