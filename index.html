@@ -1,9 +1,10 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#233c31">
   <meta name="description" content="Discover distinctive menswear at Kenny Signature. Explore the collection and enquire or order with nationwide delivery across Nigeria.">
   <meta property="og:title" content="Kenny Signature | Wear Your Presence">
   <meta property="og:description" content="Distinctive menswear. A signature in every detail.">
@@ -11,10 +12,16 @@
 
   <title>Kenny Signature | Wear Your Presence</title>
 
+  <!-- Progressive Web App -->
   <link rel="manifest" href="./manifest.webmanifest">
+
+  <!-- Official browser icons -->
   <link rel="icon" type="image/png" href="./assets/kenny-signature-favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/kenny-signature-icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/kenny-signature-icon-512.png">
   <link rel="apple-touch-icon" href="./assets/kenny-signature-icon-192.png">
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -552,6 +559,17 @@
 
     .footer .brand { font-size:30px }
 
+    /* Official logo in footer */
+    .footer-logo img {
+      display:block;
+      width:150px;
+      height:90px;
+      object-fit:contain;
+      background:#fffefa;
+      padding:8px;
+      border-radius:3px;
+    }
+
     .footer p {
       color:#c5cec6;
       font-size:12px;
@@ -1030,7 +1048,7 @@
     <nav class="nav" aria-label="Main navigation">
 
       <a class="brand brand-logo" href="#home" aria-label="Kenny Signature home">
-        <img src="assets/kenny-signature-logo.png" alt="Kenny Signature — Wear Your Presence">
+        <img src="./assets/kenny-signature-logo.png" alt="Kenny Signature — Wear Your Presence">
       </a>
 
       <div class="nav-links">
@@ -1063,7 +1081,9 @@
         <a href="#contact">Contact</a>
       </div>
     </nav>
-  </header>  <main id="home">
+  </header>
+
+  <main id="home">
     <section class="hero">
       <div>
         <div class="eyebrow">The Kenny Signature collection</div>
@@ -1075,14 +1095,14 @@
 
         <div class="hero-buttons">
           <a class="btn" href="#collection">Explore collection <span>↗</span></a>
-          <a class="btn btn-outline" href="https://wa.me/2349134787846" target="_blank" rel="noopener">Chat with us</a>
+          <a class="btn btn-outline" href="https://wa.me/2349134787846" target="_blank" rel="noopener noreferrer">Chat with us</a>
         </div>
 
         <div class="hero-note">Personal style. Considered details. Signature presence.</div>
       </div>
 
       <div class="hero-visual">
-        <img class="hero-image" src="assets/look-classic-formal.jpg" alt="Kenny Signature menswear look" fetchpriority="high">
+        <img class="hero-image" src="./assets/look-classic-formal.jpg" alt="Kenny Signature menswear look" fetchpriority="high">
         <div class="hero-stamp">
           <small>Style note 01</small>
           Make it memorable.
@@ -1129,7 +1149,7 @@
     </section>
 
     <section class="editorial">
-      <img class="editorial-image" src="assets/look-duo.jpg" alt="Kenny Signature coordinated menswear looks" loading="lazy">
+      <img class="editorial-image" src="./assets/look-duo.jpg" alt="Kenny Signature coordinated menswear looks" loading="lazy">
 
       <div class="editorial-copy">
         <div class="eyebrow">A considered point of view</div>
@@ -1179,7 +1199,7 @@
           styling for people who want their presence to speak. Browse the collection,
           ask questions and let us help you find your next signature look.
         </p>
-        <a class="btn btn-outline" href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener">
+        <a class="btn btn-outline" href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener noreferrer">
           Discover us on TikTok ↗
         </a>
       </div>
@@ -1244,10 +1264,10 @@
   <footer class="footer" id="contact">
     <div class="footer-inner">
       <div>
-        <a class="brand" href="#home">
-          KENNY SIGNATURE
-          <span style="color:#c5cec6">Wear your presence</span>
+        <a class="brand brand-logo footer-logo" href="#home" aria-label="Kenny Signature home">
+          <img src="./assets/kenny-signature-logo.png" alt="Kenny Signature — Wear Your Presence">
         </a>
+
         <p>
           Distinctive menswear for a signature presence. Browse the collection
           and speak with our team for personal assistance.
@@ -1267,10 +1287,10 @@
       <div>
         <h4>Connect with us</h4>
         <div class="footer-links">
-          <a href="https://wa.me/2349134787846" target="_blank" rel="noopener">WhatsApp: +234 913 478 7846</a>
-          <a href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener">TikTok @kennysignature27</a>
+          <a href="https://wa.me/2349134787846" target="_blank" rel="noopener noreferrer">WhatsApp: +234 913 478 7846</a>
+          <a href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener noreferrer">TikTok @kennysignature27</a>
           <a href="mailto:oluwagbemigakehinde503@gmail.com">Email the team</a>
-          <a href="https://share.google/dJl4dYgAC7CdmSfNU" target="_blank" rel="noopener">Find us on Google</a>
+          <a href="https://share.google/dJl4dYgAC7CdmSfNU" target="_blank" rel="noopener noreferrer">Find us on Google</a>
         </div>
       </div>
     </div>
@@ -1278,12 +1298,13 @@
     <div class="footer-bottom">
       <span>© <span id="year"></span> Kenny Signature. All rights reserved.</span>
       <div class="socials">
-        <a href="https://wa.me/c/2349134787846" target="_blank" rel="noopener">WhatsApp catalogue</a>
-        <a href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://wa.me/c/2349134787846" target="_blank" rel="noopener noreferrer">WhatsApp catalogue</a>
+        <a href="https://tiktok.com/@kennysignature27" target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
     </div>
   </footer>
 
+  <!-- Product details -->
   <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <button class="close" id="modalClose" aria-label="Close">×</button>
@@ -1308,7 +1329,7 @@
 
         <div class="modal-actions">
           <button class="btn" id="addToBag">Add to bag</button>
-          <a class="btn btn-outline" id="askWhatsApp" href="https://wa.me/2349134787846" target="_blank" rel="noopener">
+          <a class="btn btn-outline" id="askWhatsApp" href="https://wa.me/2349134787846" target="_blank" rel="noopener noreferrer">
             Ask on WhatsApp
           </a>
         </div>
@@ -1316,6 +1337,7 @@
     </div>
   </div>
 
+  <!-- Shopping bag -->
   <div class="drawer-backdrop" id="cartDrawer">
     <aside class="drawer" aria-label="Shopping bag">
       <div class="drawer-head">
@@ -1335,6 +1357,7 @@
     </aside>
   </div>
 
+  <!-- Checkout enquiry -->
   <div class="modal-backdrop checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
     <div class="checkout-panel">
       <button class="close" id="checkoutClose" aria-label="Close">×</button>
@@ -1403,6 +1426,7 @@
     </div>
   </div>
 
+  <!-- Customer help chat -->
   <button class="chat-launch" id="chatLaunch" aria-label="Open customer help">✦ Need help?</button>
 
   <section class="chat-box" id="chatBox" aria-label="Kenny Signature customer help">
@@ -1424,7 +1448,9 @@
     </form>
   </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>  <script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
   'use strict';
 
   const WHATSAPP_NUMBER = '2349134787846';
@@ -1464,6 +1490,7 @@
 
   try {
     const saved = JSON.parse(localStorage.getItem('ks_cart') || '[]');
+
     if (Array.isArray(saved)) {
       cart = saved.filter(item =>
         products.some(p => p.id === item.id) &&
@@ -1475,7 +1502,7 @@
   }
 
   function imagePath(filename) {
-    return 'assets/' + filename;
+    return './assets/' + filename;
   }
 
   function showToast(message) {
@@ -1491,7 +1518,18 @@
     } catch (error) {
       /* Shopping still works for this session if storage is unavailable. */
     }
+
     updateCart();
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char]));
   }
 
   function renderProducts() {
@@ -1536,16 +1574,6 @@
         img.parentElement.style.background = '#e9e6de';
       });
     });
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      '&':'&amp;',
-      '<':'&lt;',
-      '>':'&gt;',
-      '"':'&quot;',
-      "'":'&#39;'
-    }[char]));
   }
 
   function openProduct(id) {
@@ -1607,6 +1635,7 @@
 
     container.innerHTML = cart.map((item, index) => {
       const p = products.find(x => x.id === item.id);
+      if (!p) return '';
 
       return `
         <div class="cart-item">
@@ -1641,6 +1670,7 @@
 
   function openCheckout() {
     if (!cart.length) return;
+
     closeCart();
     $('#checkoutModal').classList.add('open');
     document.body.classList.add('locked');
@@ -1651,6 +1681,7 @@
     document.body.classList.remove('locked');
   }
 
+  // Collection filters
   $('#filters').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
@@ -1671,6 +1702,7 @@
     if (button) openProduct(button.dataset.product);
   });
 
+  // Product details and sizes
   $('#modalClose').addEventListener('click', closeProduct);
 
   $('#productModal').addEventListener('click', event => {
@@ -1702,6 +1734,7 @@
     openCart();
   });
 
+  // Shopping bag
   $('#cartOpen').addEventListener('click', openCart);
   $('#cartClose').addEventListener('click', closeCart);
 
@@ -1716,6 +1749,7 @@
     if (event.target === $('#checkoutModal')) closeCheckout();
   });
 
+  // WhatsApp checkout
   $('#checkoutForm').addEventListener('submit', event => {
     event.preventDefault();
 
@@ -1759,34 +1793,30 @@
       '?text=' +
       encodeURIComponent(message);
 
-    const newWindow = window.open(
-      whatsappURL,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    // Navigate directly to WhatsApp in the current tab.
+    // This avoids popup-blocker problems on mobile browsers.
+    window.location.href = whatsappURL;
 
-    if (newWindow) {
-      cart = [];
-      saveCart();
-      event.currentTarget.reset();
-      closeCheckout();
-
-      showToast('WhatsApp opened. Send the prepared order message to complete your enquiry.');
-    } else {
-      showToast('Allow pop-ups or use the WhatsApp contact link to send your order.');
-    }
+    // The customer can return to the website after sending the enquiry.
+    // The cart is deliberately preserved until they return.
   });
 
+  // Mobile navigation
   $('#menuToggle').addEventListener('click', () => {
-    $('#mobileMenu').classList.toggle('open');
+    const menu = $('#mobileMenu');
+    const isOpen = menu.classList.toggle('open');
+
+    $('#menuToggle').setAttribute('aria-expanded', String(isOpen));
   });
 
   $$('#mobileMenu a').forEach(a => {
     a.addEventListener('click', () => {
       $('#mobileMenu').classList.remove('open');
+      $('#menuToggle').setAttribute('aria-expanded', 'false');
     });
   });
 
+  // Customer help
   $('#chatLaunch').addEventListener('click', () => {
     $('#chatBox').classList.toggle('open');
   });
@@ -1849,25 +1879,34 @@
     messages.scrollTop = messages.scrollHeight;
   });
 
+  // Footer year
   $('#year').textContent = new Date().getFullYear();
 
+  // Initial website rendering
   renderProducts();
   updateCart();
 
+  // Register the service worker
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(error => {
-        console.warn('Service worker registration failed:', error);
-      });
+      navigator.serviceWorker.register('./sw.js')
+        .then(registration => {
+          console.log('Kenny Signature service worker registered:', registration.scope);
+        })
+        .catch(error => {
+          console.warn('Service worker registration failed:', error);
+        });
     });
   }
 
+  // Close open panels with Escape
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeProduct();
       closeCart();
       closeCheckout();
       $('#chatBox').classList.remove('open');
+      $('#mobileMenu').classList.remove('open');
     }
   });
   </script>
