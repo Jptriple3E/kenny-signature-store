@@ -1,13 +1,14 @@
 
-const CACHE_NAME = "kenny-signature-v1";
+const CACHE_NAME = "kenny-signature-v2";
 
 const APP_FILES = [
   "/",
   "/index.html",
-  "/manifest.webmanifest"
+  "/manifest.webmanifest",
+  "/assets/icon-192.png",
+  "/assets/icon-512.png"
 ];
 
-// Install and save the essential website files.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -18,7 +19,6 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// Activate the new version and remove old caches.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -27,18 +27,14 @@ self.addEventListener("activate", (event) => {
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
-    })
+    }).then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
-// Handle website requests.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle GET requests from this website.
   if (
     request.method !== "GET" ||
     url.origin !== self.location.origin
@@ -46,12 +42,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Do not interfere with API requests.
   if (url.pathname.startsWith("/api/")) {
     return;
   }
 
-  // Network-first for website pages.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -77,7 +71,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for other same-origin files.
   event.respondWith(
     caches.match(request).then(async (cachedResponse) => {
       if (cachedResponse) {
