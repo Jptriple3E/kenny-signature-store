@@ -1,14 +1,17 @@
 
-const CACHE_NAME = "kenny-signature-v2";
+const CACHE_NAME = "kenny-signature-v3";
 
 const APP_FILES = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/assets/icon-192.png",
-  "/assets/icon-512.png"
+  "/assets/kenny-signature-icon-192.png",
+  "/assets/kenny-signature-icon-512.png",
+  "/assets/kenny-signature-favicon.png",
+  "/assets/kenny-signature-logo.png"
 ];
 
+// Install the updated website files.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -19,18 +22,20 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
+// Activate the new version and remove old caches.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name.startsWith("kenny-signature-") && name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
     }).then(() => self.clients.claim())
   );
 });
 
+// Handle website requests.
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
@@ -46,6 +51,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Always check the network first for website pages.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -71,6 +77,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Use cached files when available.
   event.respondWith(
     caches.match(request).then(async (cachedResponse) => {
       if (cachedResponse) {
